@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   php:
-    container_name: stock_php_99
+    container_name: stock_php_27
     build: .
     ports:
       - "8001:80"
@@ -14,7 +14,7 @@ services:
       - app-network
 
   db:
-    container_name: stock_db_99
+    container_name: stock_db_27
     image: mariadb:10.6
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
@@ -27,12 +27,12 @@ services:
       - app-network
 
   phpmyadmin:
-    container_name: stock_pma_99
+    container_name: stock_pma_27
     image: phpmyadmin/phpmyadmin
     ports:
       - "8080:80"
     environment:
-      PMA_HOST: stock_db_99
+      PMA_HOST: stock_db_27
       MYSQL_ROOT_PASSWORD: rootpassword
     depends_on:
       - db
@@ -45,3 +45,5 @@ networks:
 
 volumes:
   db_data:
+
+

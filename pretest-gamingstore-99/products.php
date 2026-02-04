@@ -1,5 +1,8 @@
 <?php
-require_once 'db.php';
+require_once 'auth.php';
+requireAdmin();
+
+$user = getCurrentUser();
 
 // Handle delete
 if (isset($_GET['delete'])) {
@@ -25,26 +28,33 @@ $products = $pdo->query("SELECT p.*, c.name as category_name
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Products - Gaming Store</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
     <div class="sidebar">
         <div class="logo">Gaming Store</div>
         <ul class="nav-links">
             <li><a href="index.php">Dashboard</a></li>
             <li><a href="products.php" class="active">Products</a></li>
-            <li><a href="sales.php">Sales</a></li>
+            <li><a href="shop.php">View Shop</a></li>
+            <li><a href="logout.php">Logout</a></li>
         </ul>
+        <div style="margin-top: auto; padding-top: 2rem; color: var(--text-secondary); font-size: 0.8rem;">
+            Admin: <strong style="color: var(--accent)"><?= htmlspecialchars($user['username']) ?></strong>
+        </div>
     </div>
 
     <div class="main-content">
         <div class="header">
             <h1>Product Management</h1>
-            <button class="btn btn-primary" onclick="document.getElementById('add-modal').style.display='flex'">+ Add Product</button>
+            <button class="btn btn-primary" onclick="document.getElementById('add-modal').style.display='flex'">+ Add
+                Product</button>
         </div>
 
         <div class="table-container">
@@ -67,12 +77,15 @@ $products = $pdo->query("SELECT p.*, c.name as category_name
                             <td><?= htmlspecialchars($product['category_name'] ?: 'N/A') ?></td>
                             <td>฿<?= number_format($product['price'], 2) ?></td>
                             <td>
-                                <span style="color: <?= $product['stock_quantity'] < 5 ? 'var(--danger)' : 'var(--success)' ?>">
+                                <span
+                                    style="color: <?= $product['stock_quantity'] < 5 ? 'var(--danger)' : 'var(--success)' ?>">
                                     <?= $product['stock_quantity'] ?>
                                 </span>
                             </td>
                             <td>
-                                <a href="?delete=<?= $product['id'] ?>" class="btn btn-danger" style="text-decoration: none; font-size: 0.8rem;" onclick="return confirm('Are you sure?')">Delete</a>
+                                <a href="?delete=<?= $product['id'] ?>" class="btn btn-danger"
+                                    style="text-decoration: none; font-size: 0.8rem;"
+                                    onclick="return confirm('Are you sure?')">Delete</a>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -82,11 +95,13 @@ $products = $pdo->query("SELECT p.*, c.name as category_name
     </div>
 
     <!-- Add Product Modal -->
-    <div id="add-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; padding: 2rem; z-index: 100;">
+    <div id="add-modal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; padding: 2rem; z-index: 100;">
         <div class="card" style="width:100%; max-width:500px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem;">
                 <h2>Add New Product</h2>
-                <button onclick="document.getElementById('add-modal').style.display='none'" style="background:none; border:none; color:var(--text-secondary); cursor:pointer;">&times;</button>
+                <button onclick="document.getElementById('add-modal').style.display='none'"
+                    style="background:none; border:none; color:var(--text-secondary); cursor:pointer;">&times;</button>
             </div>
             <form method="POST">
                 <input type="hidden" name="add_product" value="1">
@@ -117,4 +132,5 @@ $products = $pdo->query("SELECT p.*, c.name as category_name
         </div>
     </div>
 </body>
+
 </html>
